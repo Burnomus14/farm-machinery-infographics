@@ -5,12 +5,14 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const navItems = [
   { to: "/", label: "Home" },
-  { to: "/tractor-engine", label: "Tractor Engine" },
-  { to: "/clutch-system", label: "Clutch System" },
+  { to: "/tractor-engine", label: "Engine" },
+  { to: "/clutch-system", label: "Clutch" },
   { to: "/transmission-system", label: "Transmission" },
   { to: "/final-drive", label: "Final Drive" },
   { to: "/gallery", label: "Gallery" },
   { to: "/about", label: "About" },
+  { to: "/dedication", label: "Dedication" },
+  { to: "/support", label: "Support" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
