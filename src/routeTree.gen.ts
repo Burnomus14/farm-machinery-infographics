@@ -9,8 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TransmissionSystemRouteImport } from './routes/transmission-system'
+import { Route as TractorEngineRouteImport } from './routes/tractor-engine'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as FinalDriveRouteImport } from './routes/final-drive'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ClutchSystemRouteImport } from './routes/clutch-system'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TransmissionSystemRoute = TransmissionSystemRouteImport.update({
+  id: '/transmission-system',
+  path: '/transmission-system',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TractorEngineRoute = TractorEngineRouteImport.update({
+  id: '/tractor-engine',
+  path: '/tractor-engine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinalDriveRoute = FinalDriveRouteImport.update({
+  id: '/final-drive',
+  path: '/final-drive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClutchSystemRoute = ClutchSystemRouteImport.update({
+  id: '/clutch-system',
+  path: '/clutch-system',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +61,130 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/clutch-system': typeof ClutchSystemRoute
+  '/contact': typeof ContactRoute
+  '/final-drive': typeof FinalDriveRoute
+  '/gallery': typeof GalleryRoute
+  '/tractor-engine': typeof TractorEngineRoute
+  '/transmission-system': typeof TransmissionSystemRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/clutch-system': typeof ClutchSystemRoute
+  '/contact': typeof ContactRoute
+  '/final-drive': typeof FinalDriveRoute
+  '/gallery': typeof GalleryRoute
+  '/tractor-engine': typeof TractorEngineRoute
+  '/transmission-system': typeof TransmissionSystemRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/clutch-system': typeof ClutchSystemRoute
+  '/contact': typeof ContactRoute
+  '/final-drive': typeof FinalDriveRoute
+  '/gallery': typeof GalleryRoute
+  '/tractor-engine': typeof TractorEngineRoute
+  '/transmission-system': typeof TransmissionSystemRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/clutch-system'
+    | '/contact'
+    | '/final-drive'
+    | '/gallery'
+    | '/tractor-engine'
+    | '/transmission-system'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/clutch-system'
+    | '/contact'
+    | '/final-drive'
+    | '/gallery'
+    | '/tractor-engine'
+    | '/transmission-system'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/clutch-system'
+    | '/contact'
+    | '/final-drive'
+    | '/gallery'
+    | '/tractor-engine'
+    | '/transmission-system'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ClutchSystemRoute: typeof ClutchSystemRoute
+  ContactRoute: typeof ContactRoute
+  FinalDriveRoute: typeof FinalDriveRoute
+  GalleryRoute: typeof GalleryRoute
+  TractorEngineRoute: typeof TractorEngineRoute
+  TransmissionSystemRoute: typeof TransmissionSystemRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/transmission-system': {
+      id: '/transmission-system'
+      path: '/transmission-system'
+      fullPath: '/transmission-system'
+      preLoaderRoute: typeof TransmissionSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tractor-engine': {
+      id: '/tractor-engine'
+      path: '/tractor-engine'
+      fullPath: '/tractor-engine'
+      preLoaderRoute: typeof TractorEngineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/final-drive': {
+      id: '/final-drive'
+      path: '/final-drive'
+      fullPath: '/final-drive'
+      preLoaderRoute: typeof FinalDriveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clutch-system': {
+      id: '/clutch-system'
+      path: '/clutch-system'
+      fullPath: '/clutch-system'
+      preLoaderRoute: typeof ClutchSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,17 +197,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ClutchSystemRoute: ClutchSystemRoute,
+  ContactRoute: ContactRoute,
+  FinalDriveRoute: FinalDriveRoute,
+  GalleryRoute: GalleryRoute,
+  TractorEngineRoute: TractorEngineRoute,
+  TransmissionSystemRoute: TransmissionSystemRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
