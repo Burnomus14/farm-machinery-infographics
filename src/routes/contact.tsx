@@ -82,7 +82,13 @@ function Contact() {
                       <div className="text-xs uppercase tracking-wider text-muted-foreground">
                         {c.label}
                       </div>
-                      <div className="mt-0.5 text-sm text-foreground break-words">{c.value}</div>
+                      <div className="mt-0.5 text-sm text-foreground break-words">
+                        {"href" in c && c.href ? (
+                          <a href={c.href} className="hover:text-primary-glow transition-colors">{c.value}</a>
+                        ) : (
+                          c.value
+                        )}
+                      </div>
                     </div>
                   </li>
                 );
