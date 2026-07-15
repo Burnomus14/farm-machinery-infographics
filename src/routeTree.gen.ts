@@ -13,6 +13,7 @@ import { Route as TransmissionSystemRouteImport } from './routes/transmission-sy
 import { Route as TractorEngineRouteImport } from './routes/tractor-engine'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as FinalDriveRouteImport } from './routes/final-drive'
+import { Route as DedicationRouteImport } from './routes/dedication'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ClutchSystemRouteImport } from './routes/clutch-system'
 import { Route as AboutRouteImport } from './routes/about'
@@ -36,6 +37,11 @@ const GalleryRoute = GalleryRouteImport.update({
 const FinalDriveRoute = FinalDriveRouteImport.update({
   id: '/final-drive',
   path: '/final-drive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DedicationRoute = DedicationRouteImport.update({
+  id: '/dedication',
+  path: '/dedication',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/clutch-system': typeof ClutchSystemRoute
   '/contact': typeof ContactRoute
+  '/dedication': typeof DedicationRoute
   '/final-drive': typeof FinalDriveRoute
   '/gallery': typeof GalleryRoute
   '/tractor-engine': typeof TractorEngineRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/clutch-system': typeof ClutchSystemRoute
   '/contact': typeof ContactRoute
+  '/dedication': typeof DedicationRoute
   '/final-drive': typeof FinalDriveRoute
   '/gallery': typeof GalleryRoute
   '/tractor-engine': typeof TractorEngineRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/clutch-system': typeof ClutchSystemRoute
   '/contact': typeof ContactRoute
+  '/dedication': typeof DedicationRoute
   '/final-drive': typeof FinalDriveRoute
   '/gallery': typeof GalleryRoute
   '/tractor-engine': typeof TractorEngineRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/clutch-system'
     | '/contact'
+    | '/dedication'
     | '/final-drive'
     | '/gallery'
     | '/tractor-engine'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/clutch-system'
     | '/contact'
+    | '/dedication'
     | '/final-drive'
     | '/gallery'
     | '/tractor-engine'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/clutch-system'
     | '/contact'
+    | '/dedication'
     | '/final-drive'
     | '/gallery'
     | '/tractor-engine'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ClutchSystemRoute: typeof ClutchSystemRoute
   ContactRoute: typeof ContactRoute
+  DedicationRoute: typeof DedicationRoute
   FinalDriveRoute: typeof FinalDriveRoute
   GalleryRoute: typeof GalleryRoute
   TractorEngineRoute: typeof TractorEngineRoute
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/final-drive'
       fullPath: '/final-drive'
       preLoaderRoute: typeof FinalDriveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dedication': {
+      id: '/dedication'
+      path: '/dedication'
+      fullPath: '/dedication'
+      preLoaderRoute: typeof DedicationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ClutchSystemRoute: ClutchSystemRoute,
   ContactRoute: ContactRoute,
+  DedicationRoute: DedicationRoute,
   FinalDriveRoute: FinalDriveRoute,
   GalleryRoute: GalleryRoute,
   TractorEngineRoute: TractorEngineRoute,
@@ -208,13 +229,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
