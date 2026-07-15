@@ -11,8 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TransmissionSystemRouteImport } from './routes/transmission-system'
 import { Route as TractorEngineRouteImport } from './routes/tractor-engine'
+import { Route as SupportRouteImport } from './routes/support'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as FinalDriveRouteImport } from './routes/final-drive'
+import { Route as DedicationRouteImport } from './routes/dedication'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ClutchSystemRouteImport } from './routes/clutch-system'
 import { Route as AboutRouteImport } from './routes/about'
@@ -28,6 +30,11 @@ const TractorEngineRoute = TractorEngineRouteImport.update({
   path: '/tractor-engine',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
@@ -36,6 +43,11 @@ const GalleryRoute = GalleryRouteImport.update({
 const FinalDriveRoute = FinalDriveRouteImport.update({
   id: '/final-drive',
   path: '/final-drive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DedicationRoute = DedicationRouteImport.update({
+  id: '/dedication',
+  path: '/dedication',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -64,8 +76,10 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/clutch-system': typeof ClutchSystemRoute
   '/contact': typeof ContactRoute
+  '/dedication': typeof DedicationRoute
   '/final-drive': typeof FinalDriveRoute
   '/gallery': typeof GalleryRoute
+  '/support': typeof SupportRoute
   '/tractor-engine': typeof TractorEngineRoute
   '/transmission-system': typeof TransmissionSystemRoute
 }
@@ -74,8 +88,10 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/clutch-system': typeof ClutchSystemRoute
   '/contact': typeof ContactRoute
+  '/dedication': typeof DedicationRoute
   '/final-drive': typeof FinalDriveRoute
   '/gallery': typeof GalleryRoute
+  '/support': typeof SupportRoute
   '/tractor-engine': typeof TractorEngineRoute
   '/transmission-system': typeof TransmissionSystemRoute
 }
@@ -85,8 +101,10 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/clutch-system': typeof ClutchSystemRoute
   '/contact': typeof ContactRoute
+  '/dedication': typeof DedicationRoute
   '/final-drive': typeof FinalDriveRoute
   '/gallery': typeof GalleryRoute
+  '/support': typeof SupportRoute
   '/tractor-engine': typeof TractorEngineRoute
   '/transmission-system': typeof TransmissionSystemRoute
 }
@@ -97,8 +115,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/clutch-system'
     | '/contact'
+    | '/dedication'
     | '/final-drive'
     | '/gallery'
+    | '/support'
     | '/tractor-engine'
     | '/transmission-system'
   fileRoutesByTo: FileRoutesByTo
@@ -107,8 +127,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/clutch-system'
     | '/contact'
+    | '/dedication'
     | '/final-drive'
     | '/gallery'
+    | '/support'
     | '/tractor-engine'
     | '/transmission-system'
   id:
@@ -117,8 +139,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/clutch-system'
     | '/contact'
+    | '/dedication'
     | '/final-drive'
     | '/gallery'
+    | '/support'
     | '/tractor-engine'
     | '/transmission-system'
   fileRoutesById: FileRoutesById
@@ -128,8 +152,10 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ClutchSystemRoute: typeof ClutchSystemRoute
   ContactRoute: typeof ContactRoute
+  DedicationRoute: typeof DedicationRoute
   FinalDriveRoute: typeof FinalDriveRoute
   GalleryRoute: typeof GalleryRoute
+  SupportRoute: typeof SupportRoute
   TractorEngineRoute: typeof TractorEngineRoute
   TransmissionSystemRoute: typeof TransmissionSystemRoute
 }
@@ -150,6 +176,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TractorEngineRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gallery': {
       id: '/gallery'
       path: '/gallery'
@@ -162,6 +195,13 @@ declare module '@tanstack/react-router' {
       path: '/final-drive'
       fullPath: '/final-drive'
       preLoaderRoute: typeof FinalDriveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dedication': {
+      id: '/dedication'
+      path: '/dedication'
+      fullPath: '/dedication'
+      preLoaderRoute: typeof DedicationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -200,8 +240,10 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ClutchSystemRoute: ClutchSystemRoute,
   ContactRoute: ContactRoute,
+  DedicationRoute: DedicationRoute,
   FinalDriveRoute: FinalDriveRoute,
   GalleryRoute: GalleryRoute,
+  SupportRoute: SupportRoute,
   TractorEngineRoute: TractorEngineRoute,
   TransmissionSystemRoute: TransmissionSystemRoute,
 }
