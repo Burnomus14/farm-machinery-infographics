@@ -100,8 +100,10 @@ function Contact() {
                     <a
                       key={s.label}
                       href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       aria-label={s.label}
-                      className="grid h-11 w-11 place-items-center rounded-xl glass hover:border-primary/40 hover:text-primary-glow transition-colors"
+                      className="grid h-11 w-11 place-items-center rounded-xl glass hover:border-primary/40 hover:text-primary-glow hover:-translate-y-0.5 transition-all"
                     >
                       <Icon className="h-4 w-4" />
                     </a>
