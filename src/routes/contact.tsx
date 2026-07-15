@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Download, Github, Linkedin, Twitter, Instagram, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Download, Code2, Briefcase, MessageCircle, Camera, Send } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 
 export const Route = createFileRoute("/contact")({
@@ -16,10 +16,10 @@ export const Route = createFileRoute("/contact")({
 });
 
 const socials = [
-  { icon: Github, label: "GitHub", href: "#" },
-  { icon: Linkedin, label: "LinkedIn", href: "#" },
-  { icon: Twitter, label: "Twitter", href: "#" },
-  { icon: Instagram, label: "Instagram", href: "#" },
+  { icon: Code2, label: "GitHub", href: "#" },
+  { icon: Briefcase, label: "LinkedIn", href: "#" },
+  { icon: MessageCircle, label: "Twitter", href: "#" },
+  { icon: Camera, label: "Instagram", href: "#" },
 ];
 
 const contact = [
