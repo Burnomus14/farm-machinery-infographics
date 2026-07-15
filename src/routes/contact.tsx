@@ -40,10 +40,10 @@ export const Route = createFileRoute("/contact")({
 });
 
 const socials = [
-  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/onesmus-kipruto-121630305" },
-  { icon: Github, label: "GitHub", href: "https://github.com/Burnomus14" },
-  { icon: Instagram, label: "Instagram", href: "https://instagram.com/burnomus14" },
-  { icon: Twitter, label: "X (Twitter)", href: "https://x.com/___sachngor" },
+  { icon: LinkedInIcon, label: "LinkedIn", href: "https://www.linkedin.com/in/onesmus-kipruto-121630305" },
+  { icon: GithubIcon, label: "GitHub", href: "https://github.com/Burnomus14" },
+  { icon: InstagramIcon, label: "Instagram", href: "https://instagram.com/burnomus14" },
+  { icon: XIcon, label: "X (Twitter)", href: "https://x.com/___sachngor" },
 ];
 
 const contact = [
