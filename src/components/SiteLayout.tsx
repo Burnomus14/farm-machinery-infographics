@@ -1,6 +1,6 @@
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X, Sprout } from "lucide-react";
+import { Menu, X, Sprout, Coffee } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navItems = [
@@ -107,6 +107,16 @@ export function SiteLayout() {
       <main>
         <Outlet />
       </main>
+
+      <Link
+        to="/support"
+        aria-label="Buy me a coffee"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full btn-primary px-4 py-3 text-sm font-semibold shadow-lg"
+      >
+        <Coffee className="h-4 w-4" />
+        <span className="hidden sm:inline">Buy me a coffee</span>
+      </Link>
+
 
       <footer className="mt-24 border-t border-border/40 py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">

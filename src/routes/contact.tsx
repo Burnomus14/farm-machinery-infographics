@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Download, Code2, Briefcase, MessageCircle, Camera, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Download, Linkedin, Github, Instagram, Twitter, Send } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 
 export const Route = createFileRoute("/contact")({
@@ -16,15 +16,15 @@ export const Route = createFileRoute("/contact")({
 });
 
 const socials = [
-  { icon: Code2, label: "GitHub", href: "#" },
-  { icon: Briefcase, label: "LinkedIn", href: "#" },
-  { icon: MessageCircle, label: "Twitter", href: "#" },
-  { icon: Camera, label: "Instagram", href: "#" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/onesmus-kipruto-121630305" },
+  { icon: Github, label: "GitHub", href: "https://github.com/Burnomus14" },
+  { icon: Instagram, label: "Instagram", href: "https://instagram.com/burnomus14" },
+  { icon: Twitter, label: "X (Twitter)", href: "https://x.com/___sachngor" },
 ];
 
 const contact = [
-  { icon: Mail, label: "Email", value: "teacher@agri-education.edu" },
-  { icon: Phone, label: "Phone", value: "+123 456 7890" },
+  { icon: Mail, label: "Email", value: "nsmskipruto@gmail.com", href: "mailto:nsmskipruto@gmail.com" },
+  { icon: Phone, label: "Phone", value: "0728 074 301", href: "tel:+254728074301" },
   { icon: MapPin, label: "Location", value: "Faculty of Agricultural Engineering" },
 ];
 
