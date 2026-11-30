@@ -5,15 +5,14 @@
 //     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { nitro } from "nitro/vite";
 
 export default defineConfig({
   vite: {
     // This is a GitHub project site, so all assets are served beneath the repo name.
     base: "/farm-machinery-infographics/",
-  },
-  // Generate a Pages-ready static artifact through Nitro, which owns this app's build output.
-  nitro: {
-    preset: "github_pages",
+    // Use a Node-compatible server while TanStack renders routes into static HTML.
+    plugins: [nitro({ preset: "node-server" })],
   },
   tanstackStart: {
     router: {
@@ -22,9 +21,11 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    // Nitro's GitHub Pages preset handles static generation for this Lovable setup.
+    // Prerender pages for GitHub Pages; the workflow publishes .output/public only.
     prerender: {
-      enabled: false,
+      enabled: true,
+      crawlLinks: true,
+      failOnError: true,
     },
   },
 });
