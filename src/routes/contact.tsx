@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Download, Send } from "lucide-react";
+import { Mail, MapPin, Download, Send } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 
 type IconProps = { className?: string };
@@ -48,7 +48,6 @@ const socials = [
 
 const contact = [
   { icon: Mail, label: "Email", value: "nsmskipruto@gmail.com", href: "mailto:nsmskipruto@gmail.com" },
-  { icon: Phone, label: "Phone", value: "0728 074 301", href: "tel:+254728074301" },
   { icon: MapPin, label: "Location", value: "Faculty of Agricultural Engineering" },
 ];
 
