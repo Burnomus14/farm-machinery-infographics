@@ -60,7 +60,7 @@ function Home() {
           >
             <span className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs font-medium text-primary-glow">
               <Sparkles className="h-3 w-3" />
-              Teaching Practice · Agricultural Education
+              Agricultural Education · Tractor Mechanics
             </span>
 
             <h1 className="mt-6 text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05]">

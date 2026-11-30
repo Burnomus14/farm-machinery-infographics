@@ -121,7 +121,7 @@ export function SiteLayout() {
       <footer className="mt-24 border-t border-border/40 py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
           <p>© {new Date().getFullYear()} Agricultural Engineering Teaching Infographics.</p>
-          <p>Teaching Practice Project · University Portfolio</p>
+          <p>Agricultural Engineering Learning Resources</p>
         </div>
       </footer>
     </div>

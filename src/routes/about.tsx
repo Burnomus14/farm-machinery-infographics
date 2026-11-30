@@ -7,9 +7,9 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About the Project — Agricultural Engineering Infographics" },
-      { name: "description", content: "Purpose, objectives, methodology and technologies behind this teaching practice project." },
+      { name: "description", content: "Purpose, learning objectives, and technologies behind these agricultural engineering infographics." },
       { property: "og:title", content: "About the Project" },
-      { property: "og:description", content: "A teaching practice project for secondary school Agricultural Education." },
+      { property: "og:description", content: "Visual resources that make agricultural engineering easier to explore and understand." },
     ],
   }),
   component: About,
@@ -39,7 +39,7 @@ const sections = [
   },
   {
     icon: BookOpen,
-    title: "Teaching Methodology",
+    title: "Learning Approach",
     body: "Visual-first learning with layered detail: hero infographic → labeled callouts → parts glossary → animated power-flow diagrams. Encourages both overview scanning and deep study.",
   },
   {
@@ -55,7 +55,7 @@ function About() {
       <PageHeader
         eyebrow="About"
         title="About the Project"
-        description="A teaching practice project developed to bring agricultural engineering theory into the classroom through modern, visual infographics."
+        description="An educational resource that makes agricultural engineering concepts easier to explore through clear, visual infographics."
       />
 
       <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12">

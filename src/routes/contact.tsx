@@ -31,7 +31,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact — Agricultural Engineering Infographics" },
-      { name: "description", content: "Get in touch about the teaching practice project or download the printable PDF." },
+      { name: "description", content: "Get in touch about the infographics or download the printable PDF." },
       { property: "og:title", content: "Contact" },
       { property: "og:description", content: "Contact the project author and download materials." },
     ],

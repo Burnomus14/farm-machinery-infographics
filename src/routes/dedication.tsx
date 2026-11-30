@@ -10,7 +10,7 @@ export const Route = createFileRoute("/dedication")({
       {
         name: "description",
         content:
-          "A heartfelt dedication to family and loved ones whose support made this teaching practice project possible.",
+          "A heartfelt dedication to family and loved ones whose support made this project possible.",
       },
       { property: "og:title", content: "Dedication" },
       {
@@ -96,7 +96,7 @@ function Dedication() {
             </span>
             <span className="mt-2 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
               <Sprout className="h-3.5 w-3.5 text-primary" />
-              Teaching Practice · Agricultural Engineering
+              Agricultural Engineering Infographics
             </span>
           </motion.div>
         </motion.article>
