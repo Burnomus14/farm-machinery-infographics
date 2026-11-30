@@ -11,6 +11,10 @@ export default defineConfig({
     // This is a GitHub project site, so all assets are served beneath the repo name.
     base: "/farm-machinery-infographics/",
   },
+  // Generate a Pages-ready static artifact through Nitro, which owns this app's build output.
+  nitro: {
+    preset: "github_pages",
+  },
   tanstackStart: {
     router: {
       basepath: "/farm-machinery-infographics",
@@ -18,11 +22,9 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    // GitHub Pages only serves static files. Generate an HTML file for each route.
+    // Nitro's GitHub Pages preset handles static generation for this Lovable setup.
     prerender: {
-      enabled: true,
-      crawlLinks: false,
-      failOnError: true,
+      enabled: false,
     },
   },
 });
