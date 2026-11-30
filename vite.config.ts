@@ -7,9 +7,22 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  vite: {
+    // This is a GitHub project site, so all assets are served beneath the repo name.
+    base: "/farm-machinery-infographics/",
+  },
   tanstackStart: {
+    router: {
+      basepath: "/farm-machinery-infographics",
+    },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // GitHub Pages only serves static files. Generate an HTML file for each route.
+    prerender: {
+      enabled: true,
+      crawlLinks: false,
+      failOnError: true,
+    },
   },
 });

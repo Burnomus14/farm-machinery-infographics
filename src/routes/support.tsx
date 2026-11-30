@@ -1,10 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { Coffee, Loader2, Smartphone, CreditCard, Check, Sparkles } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
-import { initiateMpesaStkPush } from "@/lib/mpesa.functions";
+import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/support")({
   head: () => ({
@@ -28,8 +27,6 @@ export const Route = createFileRoute("/support")({
 const PRESETS = [100, 200, 500, 1000, 2000];
 
 function Support() {
-  const stkPush = useServerFn(initiateMpesaStkPush);
-
   const [amount, setAmount] = useState<number>(200);
   const [custom, setCustom] = useState<string>("");
   const [method, setMethod] = useState<"mpesa" | "card">("mpesa");
@@ -44,40 +41,10 @@ function Support() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!Number.isFinite(effectiveAmount) || effectiveAmount < 10) {
-      setStatus({ kind: "error", msg: "Enter an amount of at least KSh 10." });
-      return;
-    }
-
-    if (method === "card") {
-      setStatus({
-        kind: "error",
-        msg: "Card checkout is not yet configured on this deployment. Please use M-Pesa or contact the site owner to enable the card gateway.",
-      });
-      return;
-    }
-
-    setStatus({ kind: "loading" });
-    try {
-      const res = await stkPush({
-        data: {
-          phone,
-          amount: Math.round(effectiveAmount),
-          name,
-          message,
-        },
-      });
-      if (res.ok) {
-        setStatus({ kind: "success", msg: res.message });
-      } else {
-        setStatus({ kind: "error", msg: res.error });
-      }
-    } catch (err) {
-      setStatus({
-        kind: "error",
-        msg: err instanceof Error ? err.message : "Something went wrong.",
-      });
-    }
+    setStatus({
+      kind: "error",
+      msg: "Online donations are not available on this static GitHub Pages site. Please use the Contact page to arrange support. Your details have not been sent.",
+    });
   }
 
   return (
@@ -89,6 +56,10 @@ function Support() {
       />
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 grid gap-6 lg:grid-cols-5">
+        <div className="lg:col-span-5 rounded-2xl border border-primary/30 bg-primary/10 p-4 text-sm text-foreground">
+          GitHub Pages hosts static websites and cannot securely run the payment service.
+          Online donations are unavailable here. <Link to="/contact" className="underline underline-offset-4">Contact me</Link> to arrange support.
+        </div>
         {/* Left: message + animated coffee */}
         <motion.aside
           initial={{ opacity: 0, y: 20 }}
